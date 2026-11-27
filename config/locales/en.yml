@@ -50,7 +50,7 @@ en:
           attributes:
             file:
               invalid: File is invalid
-
+              no_file: File can't be blank
   helpers:
     label:
       search:

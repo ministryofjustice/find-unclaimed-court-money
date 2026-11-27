@@ -9,6 +9,13 @@ RSpec.describe "Upload" do
     Capybara.app_host = "http://www.example.com"
   end
 
+  it "returns an error message when no file is selected" do
+    click_button "Upload"
+
+    expect(page).to have_css("h1", text: "Upload CSV")
+    expect(page).to have_text("File can't be blank")
+  end
+
   it "allows a user to upload a file" do
     expect(Case.count).to eq 0
 
