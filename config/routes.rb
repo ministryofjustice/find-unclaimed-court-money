@@ -17,7 +17,8 @@ Rails.application.routes.draw do
   namespace :admin do
     get "/", to: "sessions#new"
     post "/", to: "sessions#create", as: :login
-    delete "/logout", to: "sessions#destroy"
+    delete "logout", to: "sessions#destroy", as: :logout
+    get 'logout', to: 'sessions#destroy'
 
     get "/upload", to: "uploads#new"
     post "/upload", to: "uploads#create"
