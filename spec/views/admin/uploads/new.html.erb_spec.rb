@@ -1,4 +1,9 @@
 RSpec.describe "admin/uploads/new.html.erb" do
+  before do
+    create(:user, name: "test_user", password: "mypassword")
+    Capybara.app_host = "http://admin.example.com"
+  end
+
   it "renders the form for a file upload", :aggregate_failures do
     assign(:upload, build(:upload, file: nil))
     render
