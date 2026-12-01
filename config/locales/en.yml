@@ -49,8 +49,8 @@ en:
         upload:
           attributes:
             file:
-              invalid: File is invalid
-              no_file: File can't be blank
+              invalid: File type is invalid
+              no_file: Choose a file to upload
   helpers:
     label:
       search:

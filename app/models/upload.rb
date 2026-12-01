@@ -7,13 +7,12 @@ class Upload
   validates :file, presence: true
 
   def process
-    require(file)
-    @results = CsvImporter.import(File.open(file))
-    true
+    if file.present?
+      require(file)
+      @results = CsvImporter.import(File.open(file))
+      true
+    end
   rescue LoadError
-    errors.add(:file, :no_file)
-    false
-  rescue StandardError
     errors.add(:file, :invalid)
     false
   end
