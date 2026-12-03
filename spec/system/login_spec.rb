@@ -20,7 +20,7 @@ RSpec.describe "Login" do
     expect(page).to have_link("Log out", class: "govuk-link")
     click_on("Log out")
     visit("/")
-    expect(page).to have_css("h1", text: "Find unclaimed court money")
+    expect(page).to have_css("h1", text: "Admin login")
   end
 
   it "does not allow logged out user access to upload page" do
