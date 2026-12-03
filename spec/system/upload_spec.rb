@@ -13,7 +13,7 @@ RSpec.describe "Upload" do
     click_button "Upload"
 
     expect(page).to have_css("h1", text: "Upload CSV")
-    expect(page).to have_text("Choose a file to upload")
+    expect(page).to have_text("Choose a file to upload", normalize_ws: true)
   end
 
   it "allows a user to upload a file" do

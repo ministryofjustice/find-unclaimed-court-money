@@ -12,6 +12,7 @@ module Admin
       rescue ActionController::ParameterMissing
         @upload = Upload.new
         @upload.errors.add(:file, :no_file)
+        return render :new
       end
 
       if @upload.valid? && @upload.process
