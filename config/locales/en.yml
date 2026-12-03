@@ -50,6 +50,7 @@ en:
           attributes:
             file:
               invalid: File is invalid
+              invalid_type: File type is invalid
 
   helpers:
     label:
