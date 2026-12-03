@@ -3,7 +3,7 @@
 <% end %>
 
 <p class="govuk-body">
-  <%= govuk_link_to("Log out", admin_logout_path, class: "govuk-link", method: :delete) %>
+  <%= govuk_link_to("Log out", admin_logout_path, method: :delete, class: "govuk-link app-link-button", form_class: "govuk-body") %>
 </p>
 
 <h1 class="govuk-heading-xl">Upload CSV</h1>
