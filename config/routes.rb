@@ -18,7 +18,7 @@ Rails.application.routes.draw do
     get "/", to: "sessions#new"
     post "/", to: "sessions#create", as: :login
     delete "logout", to: "sessions#destroy", as: :logout
-    get 'logout', to: 'sessions#destroy'
+    get "logout", to: "sessions#destroy"
 
     get "/upload", to: "uploads#new"
     post "/upload", to: "uploads#create"
