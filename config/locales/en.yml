@@ -49,8 +49,9 @@ en:
         upload:
           attributes:
             file:
-              invalid: File is invalid
-
+              invalid: File type is invalid
+              no_file: Choose a file to upload
+              not_csv: Please upload a CSV file
   helpers:
     label:
       search:
