@@ -17,7 +17,7 @@ RSpec.describe "Login" do
     system_login_as("test_user", "mypassword")
 
     visit("/admin/upload")
-    expect(page).to have_link("Log out", class: "govuk-link")
+    expect(page).to have_button("Log out", class: "govuk-link")
     click_on("Log out")
     visit("/")
     expect(page).to have_css("h1", text: "Admin login")
