@@ -51,6 +51,7 @@ en:
             file:
               invalid: File type is invalid
               no_file: Choose a file to upload
+              not_csv: Please upload a CSV file
   helpers:
     label:
       search:

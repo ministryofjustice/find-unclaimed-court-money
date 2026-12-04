@@ -16,6 +16,14 @@ RSpec.describe "Upload" do
     expect(page).to have_text("Choose a file to upload", normalize_ws: true)
   end
 
+  it "returns an error message when a non-CSV file is selected" do
+    attach_file "upload[file]", file_fixture("test.txt")
+    click_button "Upload"
+
+    expect(page).to have_css("h1", text: "Upload CSV")
+    expect(page).to have_text("Please upload a CSV file", normalize_ws: true)
+  end
+
   it "allows a user to upload a file" do
     expect(Case.count).to eq 0
 
