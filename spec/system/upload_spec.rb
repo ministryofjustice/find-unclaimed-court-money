@@ -1,8 +1,8 @@
 RSpec.describe "Upload" do
   before do
-    create(:user, name: "test_user", password: "mypassword")
+    user = create(:user, name: "test_user_#{SecureRandom.hex(4)}", password: "mypassword")
     Capybara.app_host = "http://admin.example.com"
-    system_login_as("test_user", "mypassword")
+    system_login_as(user.name, user.password)
   end
 
   after do
@@ -17,7 +17,7 @@ RSpec.describe "Upload" do
   end
 
   it "returns an error message when a non-CSV file is selected" do
-    attach_file "upload[file]", file_fixture("test.txt")
+    attach_file "upload[file]", file_fixture("text.txt")
     click_button "Upload"
 
     expect(page).to have_css("h1", text: "Upload CSV")

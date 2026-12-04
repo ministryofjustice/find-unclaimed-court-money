@@ -22,6 +22,6 @@ private
   def file_is_csv
     return if File.extname(file.original_filename.to_s).casecmp?(".csv")
 
-    errors.add(:file, :invalid_type)
+    errors.add(:file, :not_csv) unless file.content_type == "text/csv"
   end
 end
