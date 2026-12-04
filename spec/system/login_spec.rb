@@ -19,7 +19,6 @@ RSpec.describe "Login" do
     visit("/admin/upload")
     expect(page).to have_button("Log out", class: "govuk-link")
     click_on("Log out")
-    visit("/")
     expect(page).to have_css("h1", text: "Admin login")
   end
 

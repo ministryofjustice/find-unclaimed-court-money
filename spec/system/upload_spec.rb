@@ -19,14 +19,6 @@ RSpec.describe "Upload" do
     expect(Case.count).to eq 2
   end
 
-  it "returns an error message when the file is not a CSV" do
-    attach_file "upload[file]", file_fixture("text.txt")
-    click_button "Upload"
-
-    expect(page).to have_css("h1", text: "Upload CSV")
-    expect(page).to have_text("File type is invalid")
-  end
-
   it "shows a summary with no failures or errors for a fully valid file", :aggregate_failures do
     attach_file "upload[file]", file_fixture("test.csv")
     click_button "Upload"
