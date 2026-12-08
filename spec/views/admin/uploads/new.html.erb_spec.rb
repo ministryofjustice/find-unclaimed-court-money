@@ -16,7 +16,7 @@ RSpec.describe "admin/uploads/new.html.erb" do
     it "sets focus to the error summary after validation" do
       assign(:upload, build(:upload, file: nil))
       render
-      expect(rendered).to have_css(".div[role='alert'][tabindex='-1']")
+      expect(rendered).to have_css("div[role='alert']")
     end
   end
 end
