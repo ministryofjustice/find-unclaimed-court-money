@@ -7,7 +7,13 @@ module Admin
     end
 
     def create
-      @upload = Upload.new(create_params)
+      begin
+        @upload = Upload.new(create_params)
+      rescue ActionController::ParameterMissing
+        @upload = Upload.new
+        @upload.errors.add(:file, :no_file)
+        return render :new
+      end
 
       if @upload.valid? && @upload.process
         @results = @upload.results
