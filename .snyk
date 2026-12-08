@@ -12,4 +12,31 @@ ignore:
           production. Revisit and remove this ignore once a patched
           picomatch version is released.
         expires: 2026-12-30T00:00:00.000Z
+  SNYK-RUBY-WEBSOCKETDRIVER-23746540:
+    - '*':
+        reason: >-
+          No direct upgrade path yet - websocket-driver 0.9.0 is pulled in
+          transitively via rails -> actioncable, which only constrains it to
+          >= 0.6.1. We don't use ActionCable/WebSockets anywhere in this
+          app, so the resource-exhaustion issue is not reachable. Revisit
+          once Rails bumps its actioncable dependency to pull in >= 0.9.1.
+        expires: 2027-01-19T00:00:00.000Z
+  SNYK-RUBY-WEBSOCKETDRIVER-23786734:
+    - '*':
+        reason: >-
+          No direct upgrade path yet - websocket-driver 0.9.0 is pulled in
+          transitively via rails -> actioncable, which only constrains it to
+          >= 0.6.1. We don't use ActionCable/WebSockets anywhere in this
+          app, so the resource-exhaustion issue is not reachable. Revisit
+          once Rails bumps its actioncable dependency to pull in >= 0.9.2.
+        expires: 2027-01-19T00:00:00.000Z
+  SNYK-RUBY-WEBSOCKETDRIVER-23786735:
+    - '*':
+        reason: >-
+          No direct upgrade path yet - websocket-driver 0.9.0 is pulled in
+          transitively via rails -> actioncable, which only constrains it to
+          >= 0.6.1. We don't use ActionCable/WebSockets anywhere in this
+          app, so the resource-exhaustion issue is not reachable. Revisit
+          once Rails bumps its actioncable dependency to pull in >= 0.9.2.
+        expires: 2027-01-19T00:00:00.000Z
 patch: {}
