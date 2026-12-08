@@ -8,8 +8,17 @@ RSpec.describe "admin/uploads/new.html.erb" do
     assign(:upload, build(:upload, file: nil))
     render
 
-    expect(rendered).to have_selector("form")
-    expect(rendered).to have_selector("button", text: "Upload")
+    expect(rendered).to have_css("form")
+    expect(rendered).to have_button("Upload")
+  end
+
+  it "displays the page title with error prefix", :aggregate_failures do
+    upload = build(:upload, file: nil)
+    upload.valid?
+    assign(:upload, upload)
+    render template: "admin/uploads/new", layout: "layouts/application"
+
+    expect(rendered).to have_css("title", text: "Error: Upload CSV - Find unclaimed court money", visible: :all, normalize_ws: true)
   end
 
   context "when the form is submitted with an invalid file" do
