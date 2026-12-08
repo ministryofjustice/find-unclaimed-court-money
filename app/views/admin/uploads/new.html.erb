@@ -8,11 +8,10 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-one-half">
-    <div class="govuk-error-summary" data-module="govuk-error-summary">
-      <%= form_for @upload, url: admin_upload_path, multipart: true, builder: GOVUKDesignSystemFormBuilder::FormBuilder do |f| %>
-        <%= f.govuk_error_summary %>
-        <%= f.govuk_file_field :file %>
-        <%= f.govuk_submit "Upload" %>
+    <%= form_for @upload, url: admin_upload_path, multipart: true, builder: GOVUKDesignSystemFormBuilder::FormBuilder do |f| %>
+      <%= f.govuk_error_summary %>
+      <%= f.govuk_file_field :file %>
+      <%= f.govuk_submit "Upload" %>
       <% end %>
   </div>
 </div>
