@@ -40,6 +40,27 @@ private
 end
 Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeResetWithoutWildcardOrigin)
 
+# capybara_screenshot_diff's resize_window_if_needed (called before every :js
+# example) resizes the OUTER browser window via Selenium's W3C "Set Window
+# Rect", and chromedriver derives the resulting inner viewport by subtracting
+# its own estimate of Chrome's UI chrome. That estimate isn't stable between
+# runs even in headless mode - the same requested window_size of 1280x1024
+# has produced viewports of both 1280x824 and 1280x881 across otherwise
+# identical CI runs, making every screenshot comparison flaky. Setting the
+# viewport directly via CDP's Emulation.setDeviceMetricsOverride bypasses
+# that chrome-size guess entirely, so the captured screenshot is always
+# exactly window_size, deterministically.
+module ChromeDeterministicViewport
+  def self.resize_to(window_size)
+    width, height = window_size
+    session.driver.execute_cdp(
+      "Emulation.setDeviceMetricsOverride",
+      width: width, height: height, deviceScaleFactor: 1, mobile: false,
+    )
+  end
+end
+Capybara::Screenshot::BrowserHelpers.singleton_class.prepend(ChromeDeterministicViewport)
+
 Capybara.register_driver :chrome_headless do |app|
   options = Selenium::WebDriver::Chrome::Options.new
   # Pin the exact Chrome binary .github/workflows/{test,record-regression-baselines}.yml
