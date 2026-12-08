@@ -1,12 +1,8 @@
 import './cookie_banner'
-import { initAll } from 'govuk-frontend'q
+import { initAll } from 'govuk-frontend';
 
-document.addEventListener("turbo:load", () => {
-  initAll()
-})
-
-document.addEventListener("turbo:render", () => {
-  initAll()
+document.addEventListener('DOMContentLoaded', function () {
+  window.GOVUKFrontend.initAll()
 })
 document.querySelectorAll("[data-print]").forEach((el) => {
   el.addEventListener("click", (e) => {
