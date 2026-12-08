@@ -1,8 +1,9 @@
-import { initAll } from "govuk-frontend";
-import "./cookie_banner"
+import './cookie_banner'
+import { initAll } from 'govuk-frontend';
 
-initAll();
-
+document.addEventListener('DOMContentLoaded', function () {
+  window.GOVUKFrontend.initAll()
+})
 document.querySelectorAll("[data-print]").forEach((el) => {
   el.addEventListener("click", (e) => {
     e.preventDefault();
