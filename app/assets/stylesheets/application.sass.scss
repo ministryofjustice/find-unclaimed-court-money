@@ -4,3 +4,14 @@ $govuk-new-link-styles: true;
 @use "govuk-frontend/dist/govuk/index";
 @use "overrides";
 @use "print";
+
+.app-link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: #1d70b8; // govuk-link blue; use govuk-colour("blue") if the GOV.UK Sass helpers are imported
+  text-decoration: underline;
+  cursor: pointer;
+}
