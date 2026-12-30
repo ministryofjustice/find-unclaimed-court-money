@@ -35,7 +35,7 @@ group :development, :test do
   gem "capybara"
   gem "capybara-screenshot-diff", "~> 1.15"
   gem "chunky_png"
-  gem "debug", platforms: %i[mri mingw x64_mingw]
+  gem "debug", ">= 1.11.2", platforms: %i[mri mingw x64_mingw]
   gem "factory_bot_rails"
   gem "rspec-rails"
   gem "rubocop-govuk", require: false
